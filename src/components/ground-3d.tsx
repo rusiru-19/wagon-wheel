@@ -3,7 +3,7 @@ import {useEffect,useRef} from "react";
 import * as THREE from "three";
 import type {Delivery} from "@/types/cricket";
 export default function Ground3D({deliveries}:{deliveries:Delivery[]}){
- const host=useRef<HTMLDivElement>(null);const latest=useRef<Delivery|null>(null);latest.current=deliveries[deliveries.length-1]||null;
+ const host=useRef<HTMLDivElement>(null);const latest=useRef<Delivery|null>(null);const rowsRef=useRef<Delivery[]>(deliveries);latest.current=deliveries[deliveries.length-1]||null;rowsRef.current=deliveries;
  useEffect(()=>{const el=host.current;if(!el)return;const scene=new THREE.Scene();scene.background=new THREE.Color("#0c151b");scene.fog=new THREE.Fog("#0c151b",105,190);
  const camera=new THREE.PerspectiveCamera(42,1,.1,300);camera.position.set(0,76,94);camera.lookAt(0,0,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.shadowMap.enabled=true;el.appendChild(renderer.domElement);
